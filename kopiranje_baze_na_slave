@@ -1,0 +1,12 @@
+sudo mysqldump -h 127.0.0.1 -u obsuser -pobsuser obsdb oper > oper.sql
+sudo mysqldump -h 127.0.0.1 -u obsuser -pobsuser obsdb pc_menadzeri > pc_menadzeri.sql
+sudo mysqldump -h 127.0.0.1 -u obsuser -pobsuser obsdb pc_organizacione_jedinice > pc_organizacione_jedinice.sql
+sudo mysqldump -h 127.0.0.1 -u obsuser -pobsuser obsdb tracking_param > tracking_param.sql
+scp oper.sql  sshuser3@10.100.100.50: 
+scp pc_menadzeri.sql  sshuser3@10.100.100.50: 
+scp pc_organizacione_jedinice.sql  sshuser3@10.100.100.50: 
+scp tracking_param.sql  sshuser3@10.100.100.50: 
+sudo rm -f oper.sql 
+sudo rm -f pc_menadzeri.sql 
+sudo rm -f pc_organizacione_jedinice.sql  
+sudo rm -f tracking_param.sql

@@ -1,0 +1,8 @@
+5 8 * * 1-5 /usr/local/sbin/kopiranje_baze_na_slave
+
+# backup servera
+15 0 * * * /usr/local/sbin/makeBackup
+
+# restart server
+0 3 * * 7 /bin/systemctl stop mysql && /sbin/reboot
+

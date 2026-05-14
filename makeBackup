@@ -1,0 +1,29 @@
+#!/bin/bash
+PATH=/bin:/usr/bin
+cd /usr/tmp || exit
+
+
+### GENERAL BACKUP SCRIPT
+H=`hostname | cut -d. -f1`
+BF=${H}_`date +%Y%m%d%H%M%S`.tar.bz2
+
+
+mkdir -p /usr/local/backup/${H}
+
+/usr/bin/mysqldump -c --default-character-set=utf8 --extended-insert --single-transaction \
+--result-file=obsdb_dump.sql -u obsuser -pobsuser obsdb
+
+nice -10 tar jcfp ${BF} --one-file-system \
+/etc /usr/lib/systemd/system \
+/usr/local/bin /usr/local/sbin \
+obsdb_dump.sql \
+&>/dev/null
+
+mv -f $BF /usr/local/backup/${H}/${BF}
+
+
+### REMOVE OLD
+LF=`ls -r /usr/local/backup/${H}/${H}_* | awk ' NR > 3 { print $0 } '`
+if [ ! -z "$LF" ]; then
+	rm -f $LF
+fi
